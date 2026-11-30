@@ -7,19 +7,20 @@ import java.util.List;
 
 @RestController
 public class ProductController {
+    private final ProductService productService;
 
-    // Spring creates the ProductService and hands it over.
-    @Autowired
-    private ProductService productService;
+    public ProductController (ProductService productService) {
+        this.productService = productService;
+    }
 
     @GetMapping("/products")      //read products
     public List<Product> getAllProducts() {
-        return productService.getAllProducts();
+        return productService.findAll();
     }
 
 
     public Product getProductById(@PathVariable Long id) {
-        return productService.getProductById(id).orElse(null);
+        return productService.findById(id);
     }
 
     @PostMapping("/products")      //add new product
@@ -39,7 +40,7 @@ public class ProductController {
 
     @GetMapping("/products/summaries")
     public List<String> getSummaries() {
-        return productService.getAllSummaries() ;
+        return productService.getAllSummaries();
     }
 }
 
